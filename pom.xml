@@ -38,7 +38,7 @@
             <artifactId>thymeleaf-layout-dialect</artifactId>
         </dependency>
 
-        <!-- GraphQL (bài giảng 05_GraphQL): @QueryMapping, @MutationMapping, file *.graphqls, GraphiQL -->
+        <!-- GraphQL: @QueryMapping, @MutationMapping, file *.graphqls, GraphiQL -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-graphql</artifactId>
