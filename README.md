@@ -77,17 +77,3 @@ GraphQL không nhận file, nên khi thêm/sửa có ảnh, JavaScript upload �
 - Cả 2 cách (REST và GraphQL) dùng chung tầng service nên hành vi và thông báo lỗi giống hệt nhau.
 - Chạy lại sau khi sửa file tĩnh (js/css): `mvn clean spring-boot:run` rồi Ctrl+F5 trên trình duyệt.
 
-## 7. Đẩy lên GitHub
-
-```
-git init
-git config user.name "24133020-ai"
-git config user.email "24133020@student.hcmute.edu.vn"
-git add .
-git status
-git commit -m "AJAX REST + GraphQL: CRUD Product, Category"
-git branch -M main
-git remote add origin https://github.com/24133020-ai/TEN_REPO.git
-git push -u origin main
-```
-Trước khi `git commit`, kiểm tra `git status` không có `config/`, `target/`, `uploads/`.
