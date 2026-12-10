@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "AjaxGraphqlApplication",
+            "request": "launch",
+            "mainClass": "vn.iotstar.AjaxGraphqlApplication",
+            "projectName": "springboot3-ajax-graphql"
+        }
+    ]
+}

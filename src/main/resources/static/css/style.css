@@ -1,0 +1,21 @@
+/* ===== Chung ===== */
+body { background: #f6f7fb; }
+
+.thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #dee2e6; background: #fff; }
+.preview-img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid #dee2e6; background: #fff; }
+
+/* thông báo nổi góc phải (JS: notify()) */
+#toastBox { position: fixed; top: 70px; right: 16px; z-index: 2000; width: 320px; max-width: calc(100vw - 32px); }
+
+/* ===== Trang home ===== */
+.cat-list .list-group-item { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.cat-list .list-group-item img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; }
+.cat-list .list-group-item.active { background-color: #212529; border-color: #212529; }
+
+.product-card { transition: transform .15s ease, box-shadow .15s ease; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12) !important; }
+.product-card .card-img-top { height: 190px; object-fit: cover; background: #fff; }
+.product-card .price { color: #dc3545; font-weight: 700; font-size: 1.1rem; }
+.product-card.out-of-stock { opacity: .65; }
+
+pre.query-box { background: #1e1e2e; color: #cdd6f4; padding: 12px; border-radius: 8px; font-size: .8rem; white-space: pre-wrap; margin: 0; }

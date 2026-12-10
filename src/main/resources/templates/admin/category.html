@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Quản lý Category</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <!-- data-mode = rest | graphql: category-admin.js dựa vào đây để chọn API -->
+    <div id="app" th:data-mode="${mode}">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <h3 class="mb-0"><i class="fa fa-layer-group me-2"></i>Quản lý Category
+                <span class="badge bg-primary fs-6 align-middle" th:text="${modeLabel}">REST API + AJAX</span>
+            </h3>
+            <button class="btn btn-success" id="btnAdd"><i class="fa fa-plus me-1"></i>Thêm Category</button>
+        </div>
+
+        <!-- Tìm kiếm -->
+        <form class="row g-2 mb-3" id="searchForm">
+            <div class="col-sm-6 col-md-5">
+                <input type="text" class="form-control" id="searchName" placeholder="Tìm theo tên Category...">
+            </div>
+            <div class="col-auto">
+                <select class="form-select" id="pageSize" title="Số dòng mỗi trang">
+                    <option value="5">5 / trang</option>
+                    <option value="10">10 / trang</option>
+                    <option value="20">20 / trang</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-search me-1"></i>Tìm</button>
+                <button type="button" class="btn btn-outline-secondary" id="btnReset">Xóa lọc</button>
+            </div>
+        </form>
+
+        <!-- Bảng dữ liệu: JS vẽ vào tbody -->
+        <div class="table-responsive bg-white shadow-sm rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th style="width:70px">ID</th>
+                    <th style="width:90px">Icon</th>
+                    <th>Tên Category</th>
+                    <th style="width:120px" class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-3">
+            <div class="text-muted small" id="info"></div>
+            <nav><ul class="pagination mb-0" id="pager"></ul></nav>
+        </div>
+
+        <!-- Modal thêm / sửa -->
+        <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="categoryForm" novalidate>
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalTitle">Thêm Category</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="categoryId">
+                            <div class="mb-3">
+                                <label for="categoryName" class="form-label">Tên Category <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="categoryName" maxlength="200" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="icon" class="form-label">Icon (ảnh)</label>
+                                <input type="file" class="form-control" id="icon" accept="image/*">
+                                <div class="form-text" id="iconHelp">Không bắt buộc.</div>
+                            </div>
+                            <img id="preview" class="preview-img" th:src="@{/img/no-image.svg}" alt="Xem trước">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="submit" class="btn btn-primary" id="btnSave">
+                                <i class="fa fa-floppy-disk me-1"></i>Lưu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/category-admin.js}"></script>
+</th:block>
+</body>
+</html>

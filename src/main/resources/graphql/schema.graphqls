@@ -1,0 +1,32 @@
+# Điểm vào của GraphQL: chỉ có 1 endpoint (POST /apis/graphql), client chọn field cần lấy.
+# Các type dữ liệu nằm ở category.graphqls và product.graphqls.
+
+type Query {
+    # ---------- Trang home ----------
+    # Tất cả product, giá từ thấp đến cao
+    productsByPriceAsc: [Product!]!
+    # Tất cả product của 01 category (giá từ thấp đến cao)
+    productsByCategory(categoryId: ID!): [Product!]!
+
+    # ---------- Category ----------
+    categories: [Category!]!
+    categoryById(id: ID!): Category
+    # Tìm kiếm theo tên + phân trang (page tính từ 0)
+    categoriesSearch(name: String = "", page: Int = 0, size: Int = 5): CategoryPage!
+
+    # ---------- Product ----------
+    products: [Product!]!
+    productById(id: ID!): Product
+    # Tìm kiếm theo tên (+ lọc theo category) + phân trang (page tính từ 0)
+    productsSearch(name: String = "", categoryId: ID, page: Int = 0, size: Int = 5): ProductPage!
+}
+
+type Mutation {
+    createCategory(category: CategoryInput!): Category!
+    updateCategory(category: CategoryInput!): Category!
+    deleteCategoryById(id: ID!): Category!
+
+    createProduct(product: ProductInput!): Product!
+    updateProduct(product: ProductInput!): Product!
+    deleteProductById(id: ID!): Product!
+}

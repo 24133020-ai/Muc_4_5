@@ -1,0 +1,21 @@
+# Build
+target/
+
+# File người dùng upload qua API
+uploads/
+
+# Cấu hình riêng trên máy bạn (chứa mật khẩu thật) - KHÔNG đưa lên GitHub
+config/
+application-local.properties
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+
+.DS_Store

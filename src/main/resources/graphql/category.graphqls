@@ -1,0 +1,21 @@
+type Category {
+    categoryId: ID!
+    categoryName: String!
+    icon: String
+}
+
+# Kết quả phân trang
+type CategoryPage {
+    content: [Category!]!
+    page: Int!
+    size: Int!
+    totalElements: Int!
+    totalPages: Int!
+}
+
+# icon = tên file đã upload qua POST /api/upload (để trống khi sửa = giữ icon cũ)
+input CategoryInput {
+    categoryId: ID
+    categoryName: String!
+    icon: String
+}

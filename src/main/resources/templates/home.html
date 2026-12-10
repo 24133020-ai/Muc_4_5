@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <h3 class="mb-0"><i class="fa fa-store me-2"></i>Sản phẩm <small class="text-muted fs-6">giá từ thấp đến cao</small></h3>
+        <span class="badge bg-success">Dữ liệu lấy bằng GraphQL + AJAX</span>
+    </div>
+
+    <div class="row g-4">
+        <!-- Danh sách Category -->
+        <div class="col-md-3">
+            <div class="list-group cat-list shadow-sm" id="categoryList">
+                <div class="list-group-item text-muted">Đang tải...</div>
+            </div>
+        </div>
+
+        <!-- Danh sách Product -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0" id="listTitle">Tất cả sản phẩm</h5>
+                <span class="text-muted small" id="listCount"></span>
+            </div>
+            <div class="row g-3" id="productGrid"></div>
+
+            <details class="mt-4">
+                <summary class="text-muted small">Xem câu lệnh GraphQL đang dùng</summary>
+                <pre class="query-box mt-2" id="queryText"></pre>
+            </details>
+        </div>
+    </div>
+</section>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/home.js}"></script>
+</th:block>
+</body>
+</html>
